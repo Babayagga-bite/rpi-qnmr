@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="600" viewBox="0 0 1200 600" font-family="DejaVu Sans, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#333"/>
+    </marker>
+  </defs>
+
+  <!-- fondo -->
+  <rect x="0" y="0" width="1200" height="600" fill="#ffffff"/>
+
+  <!-- titulo -->
+  <text x="40" y="38" font-size="24" font-weight="bold" fill="#222">RPi-QNMR: esquema del hardware (v1)</text>
+
+  <!-- host -->
+  <rect x="40" y="60" width="280" height="70" rx="8" fill="#e8f0fe" stroke="#4a6fa5" stroke-width="2"/>
+  <text x="180" y="90" font-size="16" text-anchor="middle" fill="#222">Host: PC o Raspberry Pi Zero W</text>
+  <text x="180" y="112" font-size="13" text-anchor="middle" fill="#555">Python + SSH (WiFi)</text>
+
+  <!-- USB -->
+  <line x1="180" y1="130" x2="180" y2="176" stroke="#333" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="192" y="158" font-size="13" fill="#555">USB serie</text>
+
+  <!-- pico -->
+  <rect x="40" y="180" width="280" height="110" rx="8" fill="#fff3cd" stroke="#b08a2e" stroke-width="2"/>
+  <text x="180" y="206" font-size="16" font-weight="bold" text-anchor="middle" fill="#222">Raspberry Pi Pico (RP2040)</text>
+  <text x="180" y="230" font-size="13" text-anchor="middle" fill="#555">GP6: portadora TX · GP7: fase</text>
+  <text x="180" y="250" font-size="13" text-anchor="middle" fill="#555">GP26: ADC de recepción</text>
+  <text x="180" y="272" font-size="12" text-anchor="middle" fill="#777">MicroPython: firmware/pico/main.py</text>
+
+  <!-- TX -->
+  <line x1="320" y1="210" x2="376" y2="210" stroke="#333" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="348" y="200" font-size="12" text-anchor="middle" fill="#555">TX</text>
+
+  <rect x="380" y="180" width="110" height="60" rx="6" fill="#fde2e2" stroke="#b55" stroke-width="2"/>
+  <text x="435" y="206" font-size="15" text-anchor="middle" fill="#222">XOR 74HC86</text>
+  <text x="435" y="226" font-size="12" text-anchor="middle" fill="#666">fase 0/180°</text>
+
+  <line x1="490" y1="210" x2="516" y2="210" stroke="#333" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="520" y="180" width="110" height="60" rx="6" fill="#fde2e2" stroke="#b55" stroke-width="2"/>
+  <text x="575" y="206" font-size="15" text-anchor="middle" fill="#222">LPF</text>
+  <text x="575" y="226" font-size="12" text-anchor="middle" fill="#666">220 nH + 47 pF</text>
+
+  <line x1="630" y1="210" x2="656" y2="210" stroke="#333" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="660" y="180" width="110" height="60" rx="6" fill="#fde2e2" stroke="#b55" stroke-width="2"/>
+  <text x="715" y="206" font-size="15" text-anchor="middle" fill="#222">MAR-6</text>
+  <text x="715" y="226" font-size="12" text-anchor="middle" fill="#666">amplificador TX</text>
+
+  <line x1="770" y1="210" x2="796" y2="210" stroke="#333" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="800" y="180" width="110" height="60" rx="6" fill="#fde2e2" stroke="#b55" stroke-width="2"/>
+  <text x="855" y="206" font-size="15" text-anchor="middle" fill="#222">T/R</text>
+  <text x="855" y="226" font-size="12" text-anchor="middle" fill="#666">diodos 1N5711</text>
+
+  <line x1="910" y1="210" x2="926" y2="210" stroke="#333" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="918" y="172" font-size="12" text-anchor="middle" fill="#555">RF</text>
+
+  <!-- sonda + iman -->
+  <rect x="930" y="140" width="200" height="280" rx="6" fill="#f4f4f4" stroke="#888" stroke-width="2"/>
+  <rect x="940" y="180" width="26" height="200" fill="#555"/>
+  <rect x="1094" y="180" width="26" height="200" fill="#555"/>
+  <rect x="984" y="224" width="92" height="132" rx="46" fill="#c9772e"/>
+  <rect x="996" y="236" width="68" height="108" rx="34" fill="#f4f4f4"/>
+  <rect x="1022" y="170" width="16" height="220" rx="3" fill="#bfe3f5" stroke="#7aa"/>
+  <rect x="1025" y="205" width="10" height="160" fill="#9fd0e8"/>
+
+  <text x="1030" y="445" font-size="13" text-anchor="middle" fill="#444">Imán NdFeB + yugo (B0 ≈ 0,3–0,5 T)</text>
+  <text x="1030" y="467" font-size="13" text-anchor="middle" fill="#444">Sonda: L2 (10 vueltas) ∥ C1 ∥ C2</text>
+  <text x="1030" y="489" font-size="13" text-anchor="middle" fill="#444">Muestra: ¹H–³¹P = los 2 qubits</text>
+
+  <!-- LO -->
+  <line x1="715" y1="240" x2="715" y2="436" stroke="#333" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="728" y="380" font-size="12" fill="#555">LO (divisor 10 pF / 22 pF)</text>
+
+  <!-- RX -->
+  <line x1="1130" y1="330" x2="1160" y2="330" stroke="#333" stroke-width="2"/>
+  <line x1="1160" y1="330" x2="1160" y2="470" stroke="#333" stroke-width="2"/>
+  <line x1="1160" y1="470" x2="914" y2="470" stroke="#333" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="1150" y="400" font-size="12" text-anchor="end" fill="#555">señal FID</text>
+
+  <rect x="800" y="440" width="110" height="60" rx="6" fill="#e2f0e2" stroke="#4a7a4a" stroke-width="2"/>
+  <text x="855" y="466" font-size="15" text-anchor="middle" fill="#222">BF998</text>
+  <text x="855" y="486" font-size="12" text-anchor="middle" fill="#666">LNA</text>
+
+  <line x1="800" y1="470" x2="774" y2="470" stroke="#333" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="660" y="440" width="110" height="60" rx="6" fill="#e2f0e2" stroke="#4a7a4a" stroke-width="2"/>
+  <text x="715" y="466" font-size="15" text-anchor="middle" fill="#222">SA612</text>
+  <text x="715" y="486" font-size="12" text-anchor="middle" fill="#666">mixer</text>
+
+  <line x1="660" y1="470" x2="634" y2="470" stroke="#333" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="520" y="440" width="110" height="60" rx="6" fill="#e2f0e2" stroke="#4a7a4a" stroke-width="2"/>
+  <text x="575" y="466" font-size="15" text-anchor="middle" fill="#222">LPF IF</text>
+  <text x="575" y="486" font-size="12" text-anchor="middle" fill="#666">2× 1 k + 10 nF</text>
+
+  <!-- vuelta al ADC -->
+  <line x1="520" y1="470" x2="330" y2="470" stroke="#333" stroke-width="2"/>
+  <line x1="330" y1="470" x2="330" y2="262" stroke="#333" stroke-width="2"/>
+  <line x1="330" y1="262" x2="324" y2="262" stroke="#333" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="360" y="455" font-size="12" fill="#555">ADC GP26</text>
+
+  <!-- pie -->
+  <text x="40" y="560" font-size="14" fill="#444">B0 = 0,5 T → ¹H 21,3 MHz · ³¹P 8,6 MHz · t90 ≈ 25–50 µs · J(¹H–³¹P) ≈ 10 Hz</text>
+  <text x="40" y="582" font-size="14" fill="#444">Fichero: rpi-qnmr/docs/esquema-hardware.svg · diseño detallado en docs/SCHEMATIC.md</text>
+</svg>

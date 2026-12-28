@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 200 150" font-family="DejaVu Sans, Arial, sans-serif">
+  <rect x="0" y="0" width="200" height="150" fill="#ffffff"/>
+  <text x="100" y="10" font-size="5" font-weight="bold" fill="#222">Corte del imán y la sonda</text>
+  <text x="8" y="145" font-size="3.2" fill="#777">Escala: 1 unidad de dibujo = 1 mm (impreso al 100 % = tamaño real)</text>
+
+  <!-- hueco de aire -->
+  <rect x="47" y="17" width="18" height="86" fill="#eef3f7"/>
+
+  <!-- yugo de hierro -->
+  <rect x="25" y="5" width="62" height="12" fill="#c9ccce" stroke="#8a8f94" stroke-width="0.4"/>
+  <rect x="25" y="103" width="62" height="12" fill="#c9ccce" stroke="#8a8f94" stroke-width="0.4"/>
+  <rect x="25" y="17" width="12" height="86" fill="#c9ccce" stroke="#8a8f94" stroke-width="0.4"/>
+  <rect x="75" y="17" width="12" height="86" fill="#c9ccce" stroke="#8a8f94" stroke-width="0.4"/>
+
+  <!-- imanes -->
+  <rect x="37" y="30" width="10" height="50" fill="#3d4450"/>
+  <rect x="65" y="30" width="10" height="50" fill="#3d4450"/>
+  <text x="42" y="40" font-size="5" text-anchor="middle" fill="#ffffff">N</text>
+  <text x="70" y="40" font-size="5" text-anchor="middle" fill="#ffffff">S</text>
+
+  <!-- campo B0 -->
+  <line x1="48" y1="72" x2="61.5" y2="72" stroke="#333" stroke-width="0.6"/>
+  <polygon points="60,70.5 63,72 60,73.5" fill="#333"/>
+  <text x="52" y="78" font-size="4" fill="#333">B0</text>
+
+  <!-- tubo y muestra -->
+  <rect x="53.5" y="20" width="5" height="80" fill="#d6ecf7" stroke="#8fb8cc" stroke-width="0.4"/>
+  <rect x="54.5" y="38" width="3" height="57" fill="#a8d4ea"/>
+
+  <!-- bobina -->
+  <rect x="52.5" y="50" width="7" height="10" fill="#c9772e"/>
+  <line x1="52.5" y1="52" x2="59.5" y2="52" stroke="#a35d1f" stroke-width="0.3"/>
+  <line x1="52.5" y1="54" x2="59.5" y2="54" stroke="#a35d1f" stroke-width="0.3"/>
+  <line x1="52.5" y1="56" x2="59.5" y2="56" stroke="#a35d1f" stroke-width="0.3"/>
+  <line x1="52.5" y1="58" x2="59.5" y2="58" stroke="#a35d1f" stroke-width="0.3"/>
+
+  <!-- cota diametro del iman -->
+  <line x1="20" y1="30" x2="20" y2="80" stroke="#555" stroke-width="0.4"/>
+  <line x1="18" y1="30" x2="22" y2="30" stroke="#555" stroke-width="0.4"/>
+  <line x1="18" y1="80" x2="22" y2="80" stroke="#555" stroke-width="0.4"/>
+  <text x="14" y="57" font-size="4" fill="#555">Ø50</text>
+
+  <!-- cota espesor -->
+  <line x1="37" y1="24" x2="47" y2="24" stroke="#555" stroke-width="0.4"/>
+  <line x1="37" y1="22" x2="37" y2="26" stroke="#555" stroke-width="0.4"/>
+  <line x1="47" y1="22" x2="47" y2="26" stroke="#555" stroke-width="0.4"/>
+  <text x="39" y="21" font-size="3.5" fill="#555">10</text>
+
+  <!-- cota hueco -->
+  <line x1="47" y1="88" x2="65" y2="88" stroke="#555" stroke-width="0.4"/>
+  <line x1="47" y1="86" x2="47" y2="90" stroke="#555" stroke-width="0.4"/>
+  <line x1="65" y1="86" x2="65" y2="90" stroke="#555" stroke-width="0.4"/>
+  <text x="53" y="86" font-size="3.5" fill="#555" text-anchor="middle">18</text>
+
+  <!-- cotas del tubo y la bobina -->
+  <line x1="58.5" y1="20" x2="64" y2="20" stroke="#555" stroke-width="0.3"/>
+  <text x="60" y="19" font-size="3.2" fill="#555">Ø5</text>
+  <text x="56.5" y="64" font-size="2.8" fill="#555" text-anchor="middle">bobina</text>
+
+  <!-- leyenda -->
+  <text x="100" y="20" font-size="4.5" font-weight="bold" fill="#222">Leyenda</text>
+
+  <rect x="100" y="27" width="4" height="4" fill="#3d4450"/>
+  <text x="107" y="30.5" font-size="3.5" fill="#444">imán NdFeB N42 Ø50×10 (N / S)</text>
+
+  <rect x="100" y="35" width="4" height="4" fill="#c9ccce" stroke="#8a8f94" stroke-width="0.3"/>
+  <text x="107" y="38.5" font-size="3.5" fill="#444">yugo de hierro dulce (12 mm)</text>
+
+  <rect x="100" y="43" width="4" height="4" fill="#eef3f7" stroke="#9bb" stroke-width="0.3"/>
+  <text x="107" y="46.5" font-size="3.5" fill="#444">hueco de aire 18 mm (B0 horizontal)</text>
+
+  <rect x="100" y="51" width="4" height="4" fill="#d6ecf7" stroke="#8fb8cc" stroke-width="0.3"/>
+  <text x="107" y="54.5" font-size="3.5" fill="#444">tubo de muestra Ø5 mm</text>
+
+  <rect x="100" y="59" width="4" height="4" fill="#a8d4ea"/>
+  <text x="107" y="62.5" font-size="3.5" fill="#444">muestra líquida (los 2 qubits)</text>
+
+  <rect x="100" y="67" width="4" height="4" fill="#c9772e"/>
+  <text x="107" y="70.5" font-size="3.5" fill="#444">bobina 10 vueltas ∥ C de sintonía</text>
+
+  <text x="100" y="82" font-size="3.5" fill="#444">La bobina va por coaxial al</text>
+  <text x="100" y="86.5" font-size="3.5" fill="#444">SMA de la placa qnmr-probe.</text>
+</svg>

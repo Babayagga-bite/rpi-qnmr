@@ -1,0 +1,38 @@
+ref,value,footprint,qty,notas
+U1,Raspberry Pi Pico,Module:Pi_Pico,1,controlador
+U2,74HC86,DIP-14,1,XOR de fase
+U3,MAR-6,SOT-89,1,amplificador TX (alternativa BGA2711)
+U4,SA612AN,DIP-8,1,mixer
+U5,BF998,SOT-143,1,LNA de RX
+D1,1N5711,DO-35,1,T/R
+D2,1N5711,DO-35,1,T/R
+D3,1N5711,DO-35,1,proteccion RX
+D4,1N5711,DO-35,1,proteccion RX
+L1,220nH,L_Axial,1,filtro pasa-bajos
+L2,bobina 10 vueltas,hecha a mano,1,sobre tubo 5 mm
+C1,220pF,C_Disc_D3.0mm,1,sintonía sonda
+C2,10-60pF trimmer,C_Trim,1,ajuste fino
+C3,100nF,C_Disc,1,bloqueo DC
+C4,47pF,C_Disc,1,LPF
+C5,10nF,C_Disc,1,acoplo RX
+C6,10nF,C_Disc,1,acoplo mixer
+C7,10nF,C_Disc,1,IN_B a masa
+C8,10nF,C_Disc,1,filtro IF
+C9,10nF,C_Disc,1,filtro IF
+C10,100nF,C_Disc,1,bias ADC
+C11,10nF,C_Disc,1,bloqueo DC ADC
+C12,100nF,C_Disc,1,desacoplo 5V
+C13,100nF,C_Disc,1,desacoplo 5V
+C14,100nF,C_Disc,1,desacoplo 3V3
+C15,10pF,C_Disc,1,divisor LO
+C16,22pF,C_Disc,1,divisor LO
+R3,1k,R_Axial,1,serie ADC
+R4,36,R_Axial,1,bias MAR-6
+R5,100k,R_Axial,1,bias BF998
+R6,10k,R_Axial,1,bias BF998
+R7,1k,R_Axial,1,carga LNA
+R8,1k,R_Axial,1,filtro IF
+R9,1k,R_Axial,1,filtro IF
+R10,47k,R_Axial,1,bias ADC
+R11,22k,R_Axial,1,bias ADC
+J1,SMA hembra,Connector:SMAM,1,salida a sonda
