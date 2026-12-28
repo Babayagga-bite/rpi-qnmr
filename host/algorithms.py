@@ -16,6 +16,9 @@ from experiments import average_fid, spectrum, peaks
 
 BELL = [("H", 0), ("CNOT", 0, 1)]
 
+# GHZ de 3 qubits: (|000> + |111>)/sqrt(2)
+GHZ_3 = [("H", 0), ("CNOT", 0, 1), ("CNOT", 1, 2)]
+
 
 def _cz(c=0, t=1):
     """CZ entre c y t usando CNOT y Hadamards."""
@@ -34,7 +37,7 @@ GROVER = (
     + [("X", 0), ("X", 1), ("H", 0), ("H", 1)]
 )
 
-CIRCUITS = {"bell": BELL, "deutsch": DEUTSCH_JOZSA, "grover": GROVER}
+CIRCUITS = {"bell": BELL, "ghz": GHZ_3, "deutsch": DEUTSCH_JOZSA, "grover": GROVER}
 
 
 # --- Ejecucion -------------------------------------------------------------

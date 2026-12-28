@@ -1,6 +1,6 @@
 # Ruta destino: rpi-qnmr/host/qnmr.py
 """Enlace USB con la Pico y configuracion compartida del experimento."""
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 import numpy as np
 import serial
@@ -10,10 +10,14 @@ import serial
 class Config:
     port: str = "/dev/ttyACM0"
     baud: int = 115200
-    names: tuple = ("H", "P")            # qubit 0 y 1
-    freqs_hz: tuple = (21_300_000, 8_600_000)  # ajustar al campo B0 real
-    t90_us: tuple = (25.0, 49.0)         # duracion del pulso de 90 grados
-    j_hz: float = 10.0                  # acoplamiento J(1H-31P)
+    names: tuple = ("H", "P", "F")       # qubit 0, 1, 2 (p. ej. ¹H, ³¹P, ¹⁹F)
+    freqs_hz: tuple = (21_300_000, 8_600_000, 20_000_000)  # ajustar al campo B0
+    t90_us: tuple = (25.0, 49.0, 27.0)   # duración del pulso de 90 grados
+    # acoplamiento J entre pares de qubits, en Hz: clave (i, j) con i < j
+    j_hz: dict = field(default_factory=lambda: {(0, 1): 10.0, (0, 2): 72.0, (1, 2): 900.0})
+
+    def coupling(self, a: int, b: int) -> float:
+        return self.j_hz[(min(a, b), max(a, b))]
 
 
 CONFIG = Config()

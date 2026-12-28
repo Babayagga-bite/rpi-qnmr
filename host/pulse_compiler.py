@@ -41,9 +41,10 @@ def ry(q, deg):
 
 
 def cnot(c, t, cfg=CONFIG):
+    """CNOT entre cualquier par de qubits usando su acoplamiento J."""
     return [
         ry(c, 90),
-        wait(1e6 / (2 * cfg.j_hz)),   # evolucion libre = entrelazamiento
+        wait(1e6 / (2 * cfg.coupling(c, t))),   # evolucion libre = entrelazamiento
         rx(c, 90),
         ry(t, 90),
         rx(t, 90),

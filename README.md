@@ -65,6 +65,30 @@ dependen del campo B₀.
 - La Pico muestrea a decenas de kSps; suficiente para el FID en audio, no
   para MHz.
 
+## Escalar a 3 qubits
+
+El software ya es genérico en N qubits:
+
+- `qnmr.Config`: `freqs_hz`, `t90_us` por qubit y `j_hz` por par (`coupling(i, j)`).
+- `pulse_compiler.cnot(c, t)`: CNOT entre cualquier par usando su J.
+- `algorithms.GHZ_3`: (|000> + |111>)/sqrt(2).
+
+Hardware necesario:
+
+| Parte | Cambio |
+|---|---|
+| Placa | Ninguno: la TX conmuta frecuencia entre pulsos y la RX es de banda ancha |
+| Sonda | Sintonía triple (bobina de banda ancha + red de adaptación) o tres bobinas |
+| Muestra | Molécula con 3 espines acoplados y separados en frecuencia |
+
+La señal pseudo-pura cae a la mitad que con 2 qubits: prepara los promedios
+x4. Secuencia recomendada: calibrar el tercer canal (espectro, Rabi), preparar
+el PPS de 3 qubits, ejecutar GHZ y hacer tomografía de 3 qubits (27 bases).
+
+Cuidado con la muestra: muchos compuestos P-F-H son tóxicos; consulta con
+un laboratorio de química antes de comprar. Los límites de un 3 qubits son
+los mismos que los de 2, con más promediado y secuencias más largas.
+
 ## Seguridad
 
 - **Imán**: peligro real para marcapasos, tarjetas y objetos de hierro.
