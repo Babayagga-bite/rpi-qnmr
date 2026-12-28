@@ -58,6 +58,41 @@ el 5 % de ese número, pero es el 100 % de lo que permite un banco de casa.
 
 Con 4 qubits: 16× más promediado (~1 hora por experimento). Con 6: días.
 
+## Escalera de 5 a 6 qubits
+
+Cada qubit extra cuesta el doble de señal y un canal más de RF. Estas son las
+palancas, ordenadas por impacto:
+
+| Palanca | Efecto | Coste / esfuerzo |
+|---|---|---|
+| Imán más fuerte (1,4 T -> 2,35 T) | SNR ∝ B0^1,5: casi el doble por campo | Alto (imán) |
+| Muestra enriquecida y concentrada | Más señal y menos líneas espurias | 100–300 € |
+| Sonda de más Q / más frecuencias | Más sensibilidad por canal | Medio |
+| ADC de más bits (I2S 192 kHz, 24 bit) | Más SNR de recepción | 10–20 € |
+| Más promedios y ciclado de fase | ×n señal (lineal en tiempo) | Tiempo |
+
+### Requisitos del escalón de 5 qubits
+
+- Imán Halbach ≥ 1,4 T con shims.
+- Muestra de 5 espines enriquecida y concentrada.
+- Sonda con 5 frecuencias resueltas (banda ancha o adaptación conmutada).
+- ADC I2S de 24 bits a 192 kHz.
+- 64 promedios por experimento, PPS por promediado temporal (32 experimentos)
+  y tomografía de 243 bases.
+
+### Requisitos del escalón de 6 qubits
+
+- Todo lo anterior y un imán ≥ 2 T (o muchísimo más tiempo).
+- 256 promedios, PPS con 64 experimentos y tomografía de 729 bases.
+- Semanas de calibración; vigilar la decoherencia con secuencias tan largas.
+
+### Regla de decisión
+
+1. Construye y mide 4 qubits.
+2. Mide la SNR tras 1 hora de promediado.
+3. Si la SNR > 10, sube a 5. Si no, invierte primero en imán o muestra.
+4. Por encima de 6, cambia de plataforma o usa la nube.
+
 ## Lo que este diseño sí logra
 
 - 4 qubits funcionales: GHZ de 4, teletransporte, código de repetición de 5
