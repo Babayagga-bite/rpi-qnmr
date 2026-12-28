@@ -50,6 +50,7 @@ class Grid:
         # blocked[layer][(ix, iy)] = net propietaria, "" obstáculo duro, None libre
         self.blocked = [dict(), dict()]
         self.pad_cells = set()
+        self.via_cells = set()
         for ix in range(NX):
             for iy in range(NY):
                 x, y = ix * GRID, iy * GRID
@@ -93,6 +94,8 @@ class Grid:
 
     def via_ok(self, ix, iy, net):
         if (ix, iy) in self.pad_cells:
+            return False
+        if any(abs(ix - u[0]) <= 1 and abs(iy - u[1]) <= 1 for u in self.via_cells):
             return False
         for dx in (-2, -1, 0, 1, 2):
             for dy in (-2, -1, 0, 1, 2):
@@ -219,6 +222,7 @@ def main(seed=None, verbose=True):
             netn = t.GetNetname()
             if isinstance(t, pcbnew.PCB_VIA):
                 p = t.GetPosition()
+                grid.via_cells.add(to_cell(mm(p.x), mm(p.y)))
                 grid.block_rect(mm(p.x) - 0.35, mm(p.y) - 0.35,
                                 mm(p.x) + 0.35, mm(p.y) + 0.35, netn)
             else:
@@ -228,7 +232,6 @@ def main(seed=None, verbose=True):
         return grid
 
     grid = mark_board()
-    via_used = set()
 
     def remove_net_tracks(net):
         for t in list(board.GetTracks()):
@@ -249,11 +252,9 @@ def main(seed=None, verbose=True):
             grid.block_track(t.GetStart(), t.GetEnd(), width, layer, net)
         for k in range(len(path) - 1):
             cell = (path[k][0], path[k][1])
-            nearby = any(abs(cell[0] - u[0]) <= 1 and abs(cell[1] - u[1]) <= 1
-                         for u in via_used)
-            if (path[k][2] != path[k + 1][2] and not nearby and
+            if (path[k][2] != path[k + 1][2] and
                     grid.via_ok(path[k][0], path[k][1], net)):
-                via_used.add(cell)
+                grid.via_cells.add(cell)
                 via = pcbnew.PCB_VIA(board)
                 via.SetPosition(pcbnew.VECTOR2I(pcbnew.FromMM(cell[0] * GRID),
                                                 pcbnew.FromMM(cell[1] * GRID)))

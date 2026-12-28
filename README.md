@@ -49,8 +49,14 @@ python experiments.py spectrum        # usa qnmr.QNMR (USB) por defecto
 3. Para usar la Pi Zero como controlador local: `from qnmr_pi import QNMRPi`
    (misma interfaz `acquire(seq)` que el enlace USB).
 4. Calibra en orden: espectro → Rabi (t90) → Ramsey (T₂*) → eco → CNOT.
-   (El firmware antiguo de la Pico sigue en `firmware/pico/main.py` como
-   opción legada.)
+   (El antiguo firmware de la Pico es legado: ver `legacy/`.)
+
+## Pruebas
+
+```bash
+cd host
+python3 tests/test_pi_backend.py    # backend de la Pi sin hardware (simulado)
+```
 
 ## Configuración
 

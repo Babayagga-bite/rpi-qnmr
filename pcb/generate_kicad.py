@@ -144,7 +144,7 @@ COMPONENTS = [
       "VCC": "3V3", "GND": "GND"}),
     ("L1", "L", "220nH", "L_Axial", 140, 40, {"1": "RF0", "2": "RF1"}),
     ("C4", "C", "47pF", "C_Disc", 180, 40, {"1": "RF1", "2": "GND"}),
-    ("U3", "MAR6", "MAR-6", "SOT-89", 220, 40,
+    ("U3", "MAR6", "MAR-6", "Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical", 220, 40,
      {"IN": "RF1", "OUT": "AMP_OUT", "VCC": "+5V", "GND": "GND"}),
     ("R4", "R", "36", "R_Axial", 260, 40, {"1": "+5V", "2": "AMP_OUT"}),
     ("C3", "C", "100nF", "C_Disc", 300, 40, {"1": "AMP_OUT", "2": "RF_TX"}),

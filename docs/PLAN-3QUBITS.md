@@ -4,10 +4,11 @@ Objetivo: pasar del computador NMR de 2 qubits a uno funcional de 3 qubits
 (¹H, ³¹P y un tercer espín), con los circuitos de `algorithms.py`
 (GHZ, teletransporte y código de repetición) documentados en `3-QUBITS.md`.
 
-Criterio de éxito: preparar el GHZ de 3 qubits y medir correlaciones de 3
-partes por encima del ruido, con una fidelidad de preparación > 20 % (el
-estado pseudo-puro tiene una fracción pequeña; lo importante es superar el
-ruido de forma reproducible).
+Criterio de éxito: preparar el GHZ de 3 qubits y medir una correlación de
+3 partes (⟨ZZZ⟩ o el testigo de entrelazado correspondiente) reproducible
+más allá de 3σ del ruido. No se usa un umbral de fidelidad: el estado
+pseudo-puro solo ocupa una fracción pequeña de la muestra y un umbral bajo
+sería engañoso.
 
 ## 1. Hardware
 

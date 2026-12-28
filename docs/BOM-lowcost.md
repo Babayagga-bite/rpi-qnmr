@@ -7,7 +7,6 @@
 | 3 | Raspberry Pi Zero W | host + controlador (GPIO/SPI) | 15–20 € |
 | 3b | Header hembra 2×20 (montado en la placa) | conexión de la Pi | 1 € |
 | 3c | MCP3008 (ADC SPI, DIP-16) | la Zero no tiene ADC | 2 € |
-| 3d | Raspberry Pi Pico (opcional, diseño antiguo) | firmware/pico/main.py | 6 € |
 | 4 | BF998 (o 2N3904) | LNA de recepción | 2 € |
 | 5 | MAR-6 / BGA2711 | buffer TX | 3 € |
 | 6 | 4× 1N5711 | mixer de anillo casero | 3 € |

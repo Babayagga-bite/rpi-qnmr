@@ -83,8 +83,13 @@ class QNMRPi:
         return 1 if int(round(phase_deg)) % 360 in (90, 180) else 0
 
     def pulse(self, phase_deg, us):
-        """Pulso RF de duración exacta (flancos software sin GATE_GPIO)."""
-        self.pi.write(self.PHASE_GPIO, self._phase_value(phase_deg))
+        phase_deg = int(round(phase_deg)) % 360
+        if phase_deg not in (0, 180):
+            raise ValueError(
+                "fase {} no disponible: el hardware v1 solo genera 0/180 grados "
+                "(la XOR). Para 90/270 hace falta la linea de retardo conmutada "
+                "o compilar con Z virtual.".format(phase_deg))
+        self.pi.write(self.PHASE_GPIO, 1 if phase_deg == 180 else 0)
         self.pi.hardware_clock(self.TX_GPIO, self.freq)
         self._run_wave([(0, 0, max(int(round(us)), 1))])
         self.pi.hardware_clock(self.TX_GPIO, 0)
@@ -131,6 +136,9 @@ class QNMRPi:
             if s[0] == "F":
                 self.freq = s[1]
             elif s[0] == "P":
+                if int(round(s[1])) % 360 not in (0, 180):
+                    raise ValueError(
+                        "fase {} no disponible: solo 0/180 grados en v1".format(s[1]))
                 on, off = ((phase_bit, 0) if self._phase_value(s[1])
                            else (0, phase_bit))
                 entries.append((on | gate_bit, off, max(int(round(s[2])), 1)))

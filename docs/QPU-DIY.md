@@ -151,6 +151,18 @@ el primer código completo de corrección de errores.
 - Ventaja computacional: se necesitan decenas de qubits *con corrección de
   errores* y fidelidades >99 %. La nube (IBM Quantum) es la vía realista.
 
+## Estabilidad del campo magnético
+
+Un imán de NdFeB deriva ~0,1 % por °C: a 21,3 MHz eso son ~21 kHz/°C, miles de
+veces mayor que un J de 10 Hz. Consecuencias y mitigaciones:
+
+| Problema | Mitigación |
+|---|---|
+| Deriva térmica del imán | carcasa térmica, termostato, estabilizar 30 min antes de medir |
+| Desfase de la evolución J | lock de campo con una muestra de referencia, ciclado de fase |
+| J pequeño (10 Hz) muy sensible | preferir pares con J grande (p. ej. ³¹P–¹⁹F ~ 900 Hz) |
+| Variación entre promedios | promediar corto y referenciar cada FID |
+
 ## Decisión
 
 | Si tu objetivo es… | Construye… |

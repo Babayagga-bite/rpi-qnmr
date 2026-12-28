@@ -36,8 +36,9 @@ Ry(-θ)|q2>                 verificación: debe quedar |0>
 ```
 
 La medida intermedia se evita (medida diferida): las correcciones clásicas
-se convierten en compuertas controladas. Verificado en el simulador:
-probabilidad de q2 = |0> tras la verificación = 1,000.
+se convierten en compuertas controladas. Verificado en el simulador **ideal**
+(matemática de compuertas): probabilidad de q2 = |0> tras la verificación =
+1,000. La validación en hardware queda pendiente de montar el banco.
 
 ## Código de repetición
 

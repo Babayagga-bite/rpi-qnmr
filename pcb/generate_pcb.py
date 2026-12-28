@@ -24,7 +24,7 @@ COURTYARD_MARGIN = 0.6
 FP_BY_TYPE = {
     "PICO": ("Module", "RaspberryPi_Pico_Common_THT"),
     "74HC86": ("Package_DIP", "DIP-14_W7.62mm"),
-    "MAR6": None,
+    "MAR6": ("Connector_PinHeader_2.54mm", "PinHeader_1x04_P2.54mm_Vertical"),
     "SA612": ("Package_DIP", "DIP-8_W7.62mm"),
     "BF998": ("Package_TO_SOT_SMD", "SOT-143"),
     "SMA": ("Connector_Coaxial", "SMA_Amphenol_132134_Vertical"),

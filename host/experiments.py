@@ -29,12 +29,21 @@ def average_fid(link, steps, n_avg=8, n_samples=4096,
 
 
 def spectrum(fid, fs, zero_fill=4):
-    """FFT con relleno de ceros y ventana de Hann. Devuelve (frecuencias, magnitud)."""
-    y = fid - fid.mean()
-    y = np.concatenate([y, np.zeros(len(y) * (zero_fill - 1))])
-    spec = np.fft.fftshift(np.abs(np.fft.fft(y * np.hanning(len(y)))))
-    freqs = np.fft.fftshift(np.fft.fftfreq(len(y), 1 / fs))
-    return freqs, spec
+    """FFT con relleno de ceros y ventana de Hann. Devuelve (frecuencias, magnitud).
+
+    FID real (un canal): rfft -> solo frecuencias positivas, sin pico espejo.
+    FID complejo (cuadratura I/Q): fft completo con signo.
+    """
+    complex_data = np.iscomplexobj(fid)
+    y = np.asarray(fid, dtype=complex if complex_data else float)
+    y = y - (np.mean(fid) if not complex_data else 0)
+    y = y * np.hanning(len(y))
+    y = np.concatenate([y, np.zeros(len(y) * (zero_fill - 1),
+                                   dtype=complex if complex_data else float)])
+    if complex_data:
+        return (np.fft.fftshift(np.fft.fftfreq(len(y), 1 / fs)),
+                np.fft.fftshift(np.abs(np.fft.fft(y))))
+    return np.fft.rfftfreq(len(y), 1 / fs), np.abs(np.fft.rfft(y))
 
 
 def peaks(freqs, spec, n=4, min_sep_hz=50.0):
