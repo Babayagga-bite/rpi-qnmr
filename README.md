@@ -68,7 +68,9 @@ dependen del campo B₀.
 ## Escalar a 3 qubits
 
 La explicación completa está en `docs/3-QUBITS.md` y el plan de construcción
-en `docs/PLAN-3QUBITS.md`. Resumen: el software ya es genérico en N qubits.
+en `docs/PLAN-3QUBITS.md`. Para el máximo de qubits construible en casa
+(RPi-QNMR4, 4–5 qubits) ver `docs/QPU-DIY.md`. Resumen: el software ya es
+genérico en N qubits.
 
 - `qnmr.Config`: `freqs_hz`, `t90_us` por qubit y `j_hz` por par (`coupling(i, j)`).
 - `pulse_compiler.cnot(c, t)`: CNOT entre cualquier par usando su J.
