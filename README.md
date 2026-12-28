@@ -1,4 +1,7 @@
-# RPi-QNMR: computador cuántico de 2 qubits a temperatura ambiente
+# RPi-QNMR: espectrómetro NMR casero en construcción
+
+Objetivo: computador cuántico de 2 qubits a temperatura ambiente.
+Estado: hardware diseñado y PCB ruteado; **aún no hay señal medida**.
 
 Procesador cuántico NMR de líquido: los qubits son los espines nucleares
 ¹H y ³¹P de una molécula; la radiofrecuencia los controla; la Raspberry Pi
