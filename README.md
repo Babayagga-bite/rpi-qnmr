@@ -67,11 +67,14 @@ dependen del campo B₀.
 
 ## Escalar a 3 qubits
 
-El software ya es genérico en N qubits:
+La explicación completa está en `docs/3-QUBITS.md`. Resumen: el software ya
+es genérico en N qubits.
 
 - `qnmr.Config`: `freqs_hz`, `t90_us` por qubit y `j_hz` por par (`coupling(i, j)`).
 - `pulse_compiler.cnot(c, t)`: CNOT entre cualquier par usando su J.
-- `algorithms.GHZ_3`: (|000> + |111>)/sqrt(2).
+- Circuitos de 3 qubits en `algorithms.py`: `GHZ_3`, `teleportation()`,
+  `repetition_encode()/repetition_error()/repetition_decode()`.
+  Se ejecutan con `python algorithms.py ghz|teleport|repcode`.
 
 Hardware necesario:
 
