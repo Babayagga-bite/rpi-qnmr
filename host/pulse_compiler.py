@@ -56,8 +56,8 @@ GATES = {
     "H": lambda q, cfg: [ry(q, 90)],
     "X": lambda q, cfg: [rx(q, 180)],
     "Z": lambda q, cfg: [pulse(q, 180, 180)],
-    "RX": lambda q, deg, cfg: [pulse(q, deg, 0)],
-    "RY": lambda q, deg, cfg: [pulse(q, deg, 90)],
+    "RX": lambda deg, q, cfg: [pulse(q, deg, 0)],
+    "RY": lambda deg, q, cfg: [pulse(q, deg, 90)],
     "CNOT": lambda c, t, cfg: cnot(c, t, cfg),
 }
 
