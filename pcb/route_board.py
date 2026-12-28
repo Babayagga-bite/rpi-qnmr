@@ -3,10 +3,11 @@
 
 - Plano de masa en B.Cu para la red GND.
 - A* en rejilla de 0,5 mm, dos capas (F.Cu / B.Cu) con vías.
-- Orden: alimentación primero (pistas anchas), luego señal, RF al final.
+- Rip-up and retry: si una net no cabe, se deshacen las nets que la bloquean
+  y se reintentan al final de la cola.
 
 Uso:
-    python3 route_board.py
+    python3 route_board.py [semilla]
 """
 import heapq
 import math
@@ -26,7 +27,9 @@ CLEARANCE = 0.3            # mm
 
 WIDTH_SIGNAL = 0.2
 WIDTH_POWER = 0.3
-VIA_COST = 8              # coste en celdas de una vía
+VIA_COST = 8               # coste en celdas de una vía
+BLOCK_PENALTY = 2000       # coste de cruzar una net ajena en modo blando
+MAX_RIP = 6               # reintentos por net
 
 ORDER_PRIORITY = ["TX_EN", "SPI_MISO", "SPI_MOSI", "SPI_SCLK", "SPI_CS",
                   "TX_PWM", "PHASE", "+5V", "3V3", "PROBE", "RX_IN",
@@ -44,6 +47,7 @@ def mm(v):
 
 class Grid:
     def __init__(self):
+        # blocked[layer][(ix, iy)] = net propietaria, "" obstáculo duro, None libre
         self.blocked = [dict(), dict()]
         self.pad_cells = set()
         for ix in range(NX):
@@ -100,10 +104,8 @@ class Grid:
         return True
 
 
-def astar(grid, starts, goals, net):
+def astar(grid, starts, goals, net, soft=False):
     """starts/goals: conjuntos de nodos (ix, iy, layer). Devuelve camino o None."""
-    goal_cells = {(g[0], g[1]) for g in goals}
-
     def h(ix, iy):
         return min(abs(ix - g[0]) + abs(iy - g[1]) for g in goals)
 
@@ -132,10 +134,13 @@ def astar(grid, starts, goals, net):
             if not (0 <= nx_ < NX and 0 <= ny_ < NY):
                 continue
             owner = grid.blocked[layer].get((nx_, ny_))
+            extra = 0
             if owner not in (net, None):
-                continue
+                if owner == "" or not soft:
+                    continue
+                extra = BLOCK_PENALTY
             nnode = (nx_, ny_, layer)
-            nd = g + 1
+            nd = g + 1 + extra
             if nd < dist.get(nnode, 1e18):
                 dist[nnode] = nd
                 prev[nnode] = node
@@ -172,44 +177,12 @@ def runs(path):
 def main(seed=None, verbose=True):
     board = pcbnew.LoadBoard(PCB)
     nets = {n.GetNetname(): n for n in board.GetNetsByName().values()}
+    gnd = nets.get("GND")
 
-    grid = Grid()
-
-    # obstaculos: todos los pads y las zonas de exclusión de los footprints
     pads_by_net = {}
-    pad_cells = set()
     for fp in board.GetFootprints():
         for pad in fp.Pads():
-            net = pad.GetNetname()
-            pads_by_net.setdefault(net, []).append(pad)
-            grid.block_pad(pad, net)
-            bb = pad.GetBoundingBox()
-            pad_cells.add(to_cell(mm(bb.GetCenter().x), mm(bb.GetCenter().y)))
-        for zone in fp.Zones():
-            bb = zone.GetBoundingBox()
-            grid.block_rect(mm(bb.GetLeft()), mm(bb.GetTop()),
-                            mm(bb.GetRight()), mm(bb.GetBottom()), "")
-    grid.pad_cells = pad_cells
-
-    # plano de masa en B.Cu
-    gnd = nets.get("GND")
-    if gnd is not None:
-        zone = pcbnew.ZONE(board)
-        zone.SetLayer(pcbnew.B_Cu)
-        zone.SetNet(gnd)
-        outline = zone.Outline()
-        outline.NewOutline()
-        for x, y in [(EDGE, EDGE), (BOARD_W - EDGE, EDGE),
-                     (BOARD_W - EDGE, BOARD_H - EDGE), (EDGE, BOARD_H - EDGE)]:
-            outline.Append(pcbnew.FromMM(x), pcbnew.FromMM(y))
-        board.Add(zone)
-
-    # orden de ruteo
-    routable = [n for n in pads_by_net if n and n not in SKIP_NETS]
-    priority = {n: i for i, n in enumerate(ORDER_PRIORITY)}
-
-    def key(n):
-        return (99 if n == "GND" else priority.get(n, len(ORDER_PRIORITY)), n)
+            pads_by_net.setdefault(pad.GetNetname(), []).append(pad)
 
     def pad_nodes(pad):
         c = to_cell(mm(pad.GetPosition().x), mm(pad.GetPosition().y))
@@ -231,12 +204,38 @@ def main(seed=None, verbose=True):
             remaining.remove(j)
         return order
 
+    def mark_board():
+        grid = Grid()
+        for fp in board.GetFootprints():
+            for pad in fp.Pads():
+                grid.block_pad(pad, pad.GetNetname())
+                bb = pad.GetBoundingBox()
+                grid.pad_cells.add(to_cell(mm(bb.GetCenter().x), mm(bb.GetCenter().y)))
+            for zone in fp.Zones():
+                bb = zone.GetBoundingBox()
+                grid.block_rect(mm(bb.GetLeft()), mm(bb.GetTop()),
+                                mm(bb.GetRight()), mm(bb.GetBottom()), "")
+        for t in board.GetTracks():
+            netn = t.GetNetname()
+            if isinstance(t, pcbnew.PCB_VIA):
+                p = t.GetPosition()
+                grid.block_rect(mm(p.x) - 0.35, mm(p.y) - 0.35,
+                                mm(p.x) + 0.35, mm(p.y) + 0.35, netn)
+            else:
+                layer = 0 if t.GetLayer() == pcbnew.F_Cu else 1
+                grid.block_track(t.GetStart(), t.GetEnd(), mm(t.GetWidth()),
+                                 layer, netn)
+        return grid
+
+    grid = mark_board()
     via_used = set()
 
-    def route_pair(net, starts, goals, width):
-        path = astar(grid, starts, goals, net)
-        if path is None:
-            return False
+    def remove_net_tracks(net):
+        for t in list(board.GetTracks()):
+            if t.GetNetname() == net:
+                board.Remove(t)
+
+    def place_path(net, path, width):
         for layer, p0, p1 in runs(path):
             t = pcbnew.PCB_TRACK(board)
             t.SetStart(pcbnew.VECTOR2I(pcbnew.FromMM(p0[0] * GRID),
@@ -256,40 +255,78 @@ def main(seed=None, verbose=True):
                     grid.via_ok(path[k][0], path[k][1], net)):
                 via_used.add(cell)
                 via = pcbnew.PCB_VIA(board)
-                via.SetPosition(pcbnew.VECTOR2I(pcbnew.FromMM(path[k][0] * GRID),
-                                                pcbnew.FromMM(path[k][1] * GRID)))
+                via.SetPosition(pcbnew.VECTOR2I(pcbnew.FromMM(cell[0] * GRID),
+                                                pcbnew.FromMM(cell[1] * GRID)))
                 via.SetWidth(pcbnew.F_Cu, pcbnew.FromMM(0.7))
                 via.SetDrill(pcbnew.FromMM(0.35))
                 via.SetLayerPair(pcbnew.F_Cu, pcbnew.B_Cu)
                 via.SetNet(nets[net])
                 board.Add(via)
-                grid.block_rect(path[k][0] * GRID - 0.35, path[k][1] * GRID - 0.35,
-                                path[k][0] * GRID + 0.35, path[k][1] * GRID + 0.35,
-                                net)
-        return True
+                grid.block_rect(cell[0] * GRID - 0.35, cell[1] * GRID - 0.35,
+                                cell[0] * GRID + 0.35, cell[1] * GRID + 0.35, net)
+
+    # --- cola de ruteo -------------------------------------------------
+    routable = [n for n in pads_by_net if n and n not in SKIP_NETS]
+    priority = {n: i for i, n in enumerate(ORDER_PRIORITY)}
+
+    def key(n):
+        return priority.get(n, len(ORDER_PRIORITY) + (100 if n == "GND" else 0)), n
 
     if seed is not None:
         rng = random.Random(seed)
         critical = sorted([n for n in routable if n in priority], key=key)
         others = [n for n in routable if n not in priority]
         rng.shuffle(others)
-        routable = critical + others
+        queue = critical + others
     else:
-        routable.sort(key=key)
-    routed, failed = 0, []
-    for net in routable:
+        queue = sorted(routable, key=key)
+
+    routed = set()
+    rip_count = {}
+    rounds = 0
+    while queue and rounds < 400:
+        rounds += 1
+        net = queue.pop(0)
+        if net in routed:
+            continue
         pads = pads_by_net[net]
         if len(pads) < 2:
+            routed.add(net)
             continue
+        remove_net_tracks(net)
+        grid = mark_board()
         width = WIDTH_POWER if net in ("+5V", "3V3", "GND") else WIDTH_SIGNAL
         order = nearest_order(pads)
+        failed = None
         for a, b in zip(order, order[1:]):
-            if route_pair(net, pad_nodes(pads[a]), pad_nodes(pads[b]), width):
-                routed += 1
-            else:
-                failed.append((net, pads[a].GetPosition(), pads[b].GetPosition()))
+            path = astar(grid, pad_nodes(pads[a]), pad_nodes(pads[b]), net)
+            if path is None:
+                failed = (a, b)
+                break
+            place_path(net, path, width)
+        if failed is None:
+            routed.add(net)
+            continue
+        if rip_count.get(net, 0) >= MAX_RIP:
+            continue
+        rip_count[net] = rip_count.get(net, 0) + 1
+        soft = astar(grid, pad_nodes(pads[failed[0]]), pad_nodes(pads[failed[1]]),
+                     net, soft=True)
+        if soft is None:
+            continue
+        blockers = set()
+        for ix, iy, layer in soft:
+            for l in (0, 1):
+                owner = grid.blocked[l].get((ix, iy))
+                if owner and owner != net:
+                    blockers.add(owner)
+        for bnet in list(blockers)[:3]:
+            remove_net_tracks(bnet)
+            routed.discard(bnet)
+            queue.append(bnet)
+        queue.append(net)
 
-    # GND: árbol de expansión mínima entre pads (el plano es el respaldo)
+    # --- GND: árbol de expansión mínima entre pads (el plano es el respaldo)
     if "GND" in pads_by_net:
         gnd_pads = pads_by_net["GND"]
         cells = [to_cell(mm(p.GetPosition().x), mm(p.GetPosition().y)) for p in gnd_pads]
@@ -304,19 +341,28 @@ def main(seed=None, verbose=True):
                     if best is None or d < best[0]:
                         best = (d, i, j)
             _, i, j = best
-            if route_pair("GND", pad_nodes(gnd_pads[i]), pad_nodes(gnd_pads[j]),
-                          WIDTH_POWER):
-                routed += 1
-            else:
-                failed.append(("GND", gnd_pads[i].GetPosition(),
-                               gnd_pads[j].GetPosition()))
+            grid = mark_board()
+            path = astar(grid, pad_nodes(gnd_pads[i]), pad_nodes(gnd_pads[j]), "GND")
+            if path is not None:
+                place_path("GND", path, WIDTH_POWER)
             in_tree.add(j)
 
-    # rellena el plano de masa
+    # --- plano de masa ---------------------------------------------------
+    if gnd is not None:
+        zone = pcbnew.ZONE(board)
+        zone.SetLayer(pcbnew.B_Cu)
+        zone.SetNet(gnd)
+        outline = zone.Outline()
+        outline.NewOutline()
+        for x, y in [(EDGE, EDGE), (BOARD_W - EDGE, EDGE),
+                     (BOARD_W - EDGE, BOARD_H - EDGE), (EDGE, BOARD_H - EDGE)]:
+            outline.Append(pcbnew.FromMM(x), pcbnew.FromMM(y))
+        board.Add(zone)
+
     filler = pcbnew.ZONE_FILLER(board)
     filler.Fill(board.Zones())
 
-    # pads SMD de GND en F.Cu: via de cosido al plano de B.Cu
+    # pads SMD de GND en F.Cu: vía de cosido al plano de B.Cu
     if gnd is not None:
         for pad in pads_by_net.get("GND", []):
             if (pad.IsOnLayer(pcbnew.F_Cu) and not pad.IsOnLayer(pcbnew.B_Cu)
@@ -331,11 +377,10 @@ def main(seed=None, verbose=True):
         filler.Fill(board.Zones())
 
     pcbnew.SaveBoard(PCB, board)
+    unrouted = [n for n in routable if n not in routed and len(pads_by_net[n]) >= 2]
     if verbose:
-        print("rutas completadas:", routed)
-        if failed:
-            print("sin ruta:", [f[0] for f in failed])
-    return len(failed)
+        print("nets ruteadas:", len(routed), "| sin rutear:", unrouted)
+    return len(unrouted)
 
 
 if __name__ == "__main__":
