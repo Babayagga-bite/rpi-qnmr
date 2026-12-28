@@ -93,6 +93,52 @@ palancas, ordenadas por impacto:
 3. Si la SNR > 10, sube a 5. Si no, invierte primero en imán o muestra.
 4. Por encima de 6, cambia de plataforma o usa la nube.
 
+## RPi-QNMR8: vía avanzada con imán de laboratorio
+
+Para superar 6 qubits hace falta un imán mucho más fuerte: la única vía
+práctica es un imán superconductor de NMR de segunda mano.
+
+| Elemento | Diseño | Detalle |
+|---|---|---|
+| Imán | Superconductor de 200–400 MHz usado | 4,7–9,4 T |
+| Criogenia | Dewar con N₂ y He líquido | Recargas periódicas |
+| Control | La placa actual + Pi Zero o PC | El software ya es genérico en N qubits |
+| Sonda | Multicanal (4–8 frecuencias) | La pieza más artesanal |
+| Muestra | Molécula de 8 espines ¹³C/¹H enriquecida | La parte más cara |
+| Qubits | **8–12** (el récord histórico en NMR fue 12) | Señal 2⁻⁸ = 1/128 |
+
+Con 8 qubits: ~128 promedios (horas por experimento), tomografía de 6561
+bases (se mide solo lo necesario) y acceso al código de Steane de 7 qubits,
+el primer código completo de corrección de errores.
+
+### Alternativas descartadas
+
+| Idea | Qubits | Por qué no |
+|---|---|---|
+| NV en diamante (láser verde + microondas) | 3–5 | Óptica de precisión; no supera 6 |
+| ESR de radicales con núcleos acoplados | 3–4 | T₂ de ns–µs exige pulsos imposibles con SDR barato |
+| Vapor alcalino óptico | pocos | Ensemble sin direccionabilidad individual |
+| Fotónica multi-fotón | 2–4 | Detectores caros |
+| Cristales moleculares (V15, Cr7Ni) | varios | T₂ corto, compuertas no demostradas |
+
+### Coste y riesgos
+
+- Imán usado: 2.000–10.000 € según modelo, cientos de kg.
+- Helio líquido: 10–20 €/L con recargas periódicas.
+- Riesgos reales: **quench** del imán, asfixia por helio, campo permanente
+  (marcapasos y objetos metálicos a metros de distancia) y quemaduras por
+  criogénicos.
+- Sigue sin ventaja computacional: 8–12 qubits es lo que hacían los grupos
+  de investigación hace 20 años.
+
+### Decisión
+
+| Objetivo | Elección |
+|---|---|
+| Aprender y hacer protocolos de verdad | 3 qubits |
+| Máximo DIY razonable | RPi-QNMR4 |
+| Entusiasta con garaje y presupuesto | RPi-QNMR8 (imán usado) |
+
 ## Lo que este diseño sí logra
 
 - 4 qubits funcionales: GHZ de 4, teletransporte, código de repetición de 5
